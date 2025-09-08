@@ -6,6 +6,40 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+## [0.4.0] - 2025-09-08
+
+### Added
+- **Phase 2 Complete**: Mock ChatGPT/AI ad generation integration
+- **Enhanced Workflow**: "CRM Lead Processing with Mock AI - Fixed" with robust validation
+- **Service-Specific Ad Templates**: Different ad styles for web-design, marketing, consulting
+- **Personalization Engine**: Includes company name and budget in generated ads
+- **N8N_SETUP.md**: Comprehensive guide for n8n development best practices and troubleshooting
+
+### Enhanced
+- **Data Validation**: Now requires name, email, phone, and service fields
+- **Error Handling**: Robust data access patterns and explicit error throwing
+- **Response Structure**: Complete JSON with lead data, generated ad, and AI metadata
+- **Debugging**: Console logging and better error messages for development
+
+### Technical Details
+- **Mock AI Model**: Simulates GPT-3.5 with realistic processing times and metadata
+- **Webhook Endpoint**: `/webhook/crm-lead-fixed` for enhanced workflow
+- **Response Format**: Includes success status, lead data, generated ad, timestamps
+- **API Integration**: Workflow management via n8n API with proper JSON formatting
+
+### Fixed
+- **Data Access Issues**: Resolved webhook data parsing problems
+- **Validation Logic**: Fixed field extraction from webhook payload
+- **Response Body Configuration**: Corrected Respond to Webhook node setup
+- **Workflow Registration**: Addressed UI/API synchronization issues
+- **Workflow Proliferation**: Consolidated multiple similar workflows into single production version
+
+### Consolidated
+- **Single Production Workflow**: `workflows/crm-lead-workflow.json` (standard `/webhook/crm-lead` endpoint)
+- **Historical Versions**: Moved to `workflows/archive/` with proper versioning
+- **Example Workflows**: Moved to `workflows/examples/` for reference
+- **Workflow Management Policy**: Added to N8N_SETUP.md to prevent future proliferation
+
 ## [0.3.0] - 2025-09-07
 
 ### Fixed

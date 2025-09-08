@@ -18,16 +18,33 @@ Form Submission → Data Validation → ChatGPT Ad Generation → HighLevel CRM 
 - **Docker**: Containerized n8n deployment
 
 ## Project Structure
+
+### GitHub Upload Status
+This project was successfully uploaded to GitHub on 2025-09-08 using:
+- Git repository initialized and committed locally
+- Secure token-based push to https://github.com/ukoquique-proves/n8n-API-usage
+- All workflow files, documentation, and configuration uploaded
+
+### Directory Layout
 ```
 PROYECTO/
 ├── README.md                           # This file - project overview
-├── CHANGELOG.md                        # Project change history
-├── FIRST_STEPS.md                      # Implementation plan and steps
-├── API_SETUP_GUIDE.md                  # API credentials setup guide
-├── test-form.html                      # HTML test form for lead capture
-├── crm-lead-workflow.json              # Main n8n workflow (full features)
-├── crm-lead-workflow-simplified.json   # Simplified workflow (testing)
-└── crm-lead-workflow-mock.json         # Mock workflow (development)
+├── CHANGELOG.md                        # Version history and changes
+├── FIRST_STEPS.md                      # Implementation guide
+├── API_SETUP_GUIDE.md                  # API credentials and setup
+├── N8N_SETUP.md                        # n8n best practices and troubleshooting
+├── workflows/                          # n8n workflow definitions
+│   ├── crm-lead-workflow.json          # PRODUCTION WORKFLOW (current)
+│   ├── archive/                        # Historical versions
+│   │   ├── crm-lead-workflow-v1-minimal.json
+│   │   ├── crm-lead-workflow-v2-enhanced.json
+│   │   ├── crm-lead-workflow-v3-enhanced-clean.json
+│   │   └── crm-lead-workflow-v4-enhanced-fixed.json
+│   └── examples/                       # Reference/teaching workflows
+│       ├── crm-lead-workflow-mock-example.json
+│       └── crm-lead-workflow-simplified-example.json
+├── test-form.html                      # Test form for webhook validation
+└── simple-webhook-test.json           # Basic webhook test workflow
 ```
 
 ## Current Implementation Status
