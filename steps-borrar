@@ -1,0 +1,47 @@
+
+Step 1: Create a New, Clean Workflow
+Go to your n8n dashboard: http://localhost:5678
+If you see your old "CRM Lead Test Workflow", please delete it to avoid conflicts.
+Click the "Add workflow" button to start fresh.
+Delete the default "Start" node that appears on the canvas.
+Step 2: Add and Configure the Webhook Trigger
+Click the + button to add your first node.
+Search for and select the Webhook node.
+In the settings panel on the right:
+HTTP Method: POST
+Path: crm-lead
+Response Mode: Select Respond to Webhook Node
+Step 3: Add a Simple Function Node
+Click the + that appears after the Webhook node.
+Search for and select the Function node.
+In the JavaScript Code box, delete everything and paste this exact code:
+javascript
+const data = items[0].json;
+const response = {};
+
+// Check for required fields
+if (!data.name || !data.email) {
+  response.success = false;
+  response.message = 'Validation failed: Name and email are required.';
+  response.error = 'Missing required fields.';
+} else {
+  // If data is valid, create a success response
+  response.success = true;
+  response.message = 'Lead received successfully!';
+  response.generatedAd = `This is a test ad for ${data.name}.`;
+  response.contactId = "test-contact-123";
+  response.opportunityId = "test-opp-456";
+}
+
+// Return the response object
+return [{ json: response }];
+Step 4: Add the Final Response Node
+Click the + after the Function node.
+Search for and select the Respond to Webhook node.
+In the settings on the right:
+Respond With: JSON
+For the Response Body, click the gears icon (Add Expression) and enter: ={{ $json }}
+Step 5: Save and Activate
+Give your workflow a name at the top, like CRM Lead Processor.
+Click the "Save" button.
+Finally, toggle the switch in the top-right corner to Active.
